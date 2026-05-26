@@ -85,7 +85,7 @@ export default function Home() {
     const cats = txType==='income' ? CATS_INCOME : CATS_EXPENSE
     const catObj = cats.find(c=>c.id===txCat) || cats[cats.length-1]
     const newTx: Transaction = {
-      id: Date.now().toString(), user_id: user.id, family_id: '',
+      id: Date.now().toString(), user_id: user?.id ?? '', family_id: '',
       type: txType, description: txDesc, category: catObj.id, icon: catObj.icon,
       amount: parseFloat(txAmount), date: txDate, owner_name: txUser,
       income_type: txType==='income' ? txIncomeType : undefined,
